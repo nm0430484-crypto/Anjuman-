@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anjuman High School & Jr College, Nagpur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --accent: #fbbf24;
+            --gold: #f59e0b;
+            --dark: #0f172a;
+        }
+        
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; line-height:1.6; overflow-x:hidden;}
+        
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.6; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(5, 150, 105, 0.4); }
+            50% { box-shadow: 0 0 40px rgba(5, 150, 105, 0.8); }
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+        .top-bar-content {max-width:1400px; margin:auto; display:flex; justify-content:flex-end; align-items:center; padding:0 30px; gap:25px;}
+        .top-bar-content a {color:#cbd5e1; text-decoration:none; transition:0.3s;}
+        .top-bar-content a:hover {color:var(--accent);}
+        .social {display:flex; gap:18px;}
+        .social i {color:#cbd5e1; cursor:pointer; font-size:0.95rem; transition:0.3s;}
+        .social i:hover {color:var(--accent); transform:translateY(-2px);}
+        
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {max-width:1400px; margin:auto; display:flex; justify-content:space-between; align-items:center; padding:0 30px; flex-wrap:wrap; gap:15px;}
+        .logo {display:flex; align-items:center; gap:15px;}
+        .logo-icon {
+            width:60px; height:60px;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            color:white; font-size:2rem; font-weight:700;
+            animation: glow 3s infinite;
+            box-shadow: 0 0 30px rgba(5, 150, 105, 0.5);
+        }
+        .logo h1 {
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size:1.8rem; line-height:1.1; font-weight:700;
+        }
+        .logo p {color:var(--accent); font-size:0.8rem; letter-spacing:2px; margin-top:3px; font-weight:500;}
+        .digital-counter {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; padding:10px 22px; border-radius:25px; font-weight:600;
+            cursor:pointer; font-size:0.95rem; box-shadow:0 4px 15px rgba(5, 150, 105, 0.4);
+            transition:0.3s; border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .digital-counter:hover {transform:translateY(-2px); box-shadow:0 6px 25px rgba(5, 150, 105, 0.6);}
+        
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+        }
+        
+        /* Nav - Desktop */
+        nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+            padding: 15px 0;
+        }
+        nav ul {max-width:1400px; margin:auto; display:flex; justify-content:center; list-style:none; flex-wrap:wrap;}
+        nav li {display:flex; align-items:center;}
+        nav a {
+            color:#cbd5e1; text-decoration:none; font-weight:500; padding:0 22px;
+            font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; transition:0.3s;
+            position:relative;
+        }
+        nav a::after {
+            content:''; position:absolute; bottom:-5px; left:50%; width:0; height:2px;
+            background:var(--accent); transition:0.3s; transform:translateX(-50%);
+        }
+        nav a:hover {color:var(--accent);}
+        nav a:hover::after {width:70%;}
+        nav li:not(:last-child)::after {content:'|'; color:rgba(251, 191, 36, 0.3); margin:0 8px;}
+        
+        /* Mobile Menu Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            transition: 0.4s;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+            padding-top: 80px;
+        }
+        .mobile-nav.active {
+            right: 0;
+        }
+        .mobile-nav ul {
+            list-style: none;
+            padding: 0 20px;
+        }
+        .mobile-nav li {
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+        }
+        .mobile-nav a {
+            display: block;
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 18px 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .mobile-nav a:hover {
+            color: var(--accent);
+            padding-left: 25px;
+            background: rgba(5, 150, 105, 0.1);
+        }
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 998;
+        }
+        .overlay.active {
+            display: block;
+        }
+        
+        /* Hero */
+        .hero {
+            position:relative; height:650px;
+            background:linear-gradient(135deg, rgba(15,23,42,0.9), rgba(5,150,105,0.7)), 
+                        url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600') center/cover fixed;
+            display:flex; align-items:center; justify-content:flex-start;
+        }
+        .hero-content {position:relative; color:white; padding:0 30px; max-width:1400px; margin:auto; width:100%;}
+        .hero-text {max-width:700px; animation: float 6s ease-in-out infinite;}
+        .hero h2 {
+            font-size:4rem; margin-bottom:25px; font-weight:300; letter-spacing:2px;
+            line-height:1.2; text-shadow:0 4px 20px rgba(0,0,0,0.5);
+        }
+        .hero h2 span {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight:600;
+        }
+        .hero p {font-size:1.5rem; margin-bottom:40px; font-weight:300; text-shadow:0 2px 10px rgba(0,0,0.5);}
+        .hero-buttons {display:flex; gap:20px; flex-wrap:wrap;}
+        .btn-outline {
+            border:2px solid var(--accent); color:white; padding:14px 35px;
+            text-decoration:none; font-weight:500; transition:0.4s; text-transform:uppercase;
+            letter-spacing:1.5px; font-size:0.95rem; position:relative; overflow:hidden;
+            background: rgba(251, 191, 36, 0.1); backdrop-filter: blur(5px);
+        }
+        .btn-outline::before {
+            content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+            background: linear-gradient(90deg, transparent, rgba(251,191,36,0.4), transparent);
+            transition:0.5s;
+        }
+        .btn-outline:hover::before {left:100%;}
+        .btn-outline:hover {background:var(--accent); color:var(--dark); transform:translateY(-3px); box-shadow:0 10px 30px rgba(251,191,36,0.4);}
+        
+        /* Breaking News */
+        .breaking-news {
+            background: linear-gradient(90deg, #dc2626, #b91c1c);
+            color:white; padding:12px 0; text-align:center;
+            box-shadow: 0 4px 15px rgba(220, 38, 0.3);
+        }
+        
+        /* Yellow Strip */
+        .info-strip {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            padding:45px 30px; position:relative; overflow:hidden;
+        }
+        .info-items {max-width:1400px; margin:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:50px; text-align:center; position:relative;}
+        .info-item {display:flex; flex-direction:column; align-items:center; gap:18px; transition:0.3s;}
+        .info-item:hover {transform:translateY(-5px);}
+        .info-icon-circle {
+            width:90px; height:90px; background:white; border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 8px 25px rgba(0,0,0,0.15); transition:0.3s;
+        }
+        .info-item:hover .info-icon-circle {transform:scale(1.1) rotate(5deg);}
+        .info-item i {font-size:2.5rem; color:var(--dark);}
+        .info-item h4 {color:var(--dark); font-size:1.1rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;}
+        
+        /* Container */
+        .container {padding:60px 30px; max-width:1400px; margin:auto;}
+        .grid {display:grid; grid-template-columns:repeat(auto-fit, minmax(350px, 1fr)); gap:35px; margin:40px 0;}
+        .card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border:1px solid rgba(251, 191, 36, 0.2);
+            border-top:4px solid var(--primary);
+            padding:35px; border-radius:12px; transition:0.4s;
+        }
+        .card:hover {
+            transform:translateY(-8px);
+            box-shadow:0 15px 40px rgba(5, 150, 105, 0.3);
+            border-color: var(--accent);
+        }
+        .card h3 {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom:20px; font-size:1.6rem; font-weight:600;
+        }
+        .card h4 {color:var(--accent); margin:15px 0 10px; font-size:1.1rem;}
+        .card p {color:#cbd5e1; line-height:1.8;}
+        
+        /* Form */
+        form {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            padding:35px; border-radius:12px; border:1px solid rgba(5, 150, 105, 0.3);
+        }
+        label {color:var(--accent); font-weight:500; font-size:0.95rem; display:block; margin-bottom:8px;}
+        input, select, textarea {
+            width:100%; padding:14px; margin:8px 0 20px;
+            border:1px solid rgba(5, 150, 105, 0.4); border-radius:8px;
+            font-size:1rem; background:rgba(15, 23, 42, 0.6); color:#e2e8f0;
+            transition:0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline:none; border-color:var(--accent);
+            box-shadow:0 0 0 3px rgba(251, 191, 36, 0.1);
+        }
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color:white; padding:16px 25px; border:none; border-radius:8px;
+            font-size:1rem; cursor:pointer; width:100%; font-weight:600;
+            text-transform:uppercase; letter-spacing:1.5px; transition:0.3s;
+            box-shadow:0 4px 15px rgba(5, 150, 105, 0.4);
+        }
+        button:hover {
+            transform:translateY(-2px);
+            box-shadow:0 6px 25px rgba(5, 150, 105, 0.6);
+        }
+        
+        /* Table */
+        table {width:100%; border-collapse:collapse; margin:18px 0;}
+        th, td {border:1px solid rgba(5, 150, 105, 0.3); padding:14px; text-align:left;}
+        th {background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color:white;}
+        td {color:#cbd5e1;}
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color:#94a3b8; text-align:center; padding:3.5rem 1rem;
+            border-top:1px solid rgba(251, 191, 36, 0.2);
+        }
+        
+        /* Modal */
+        .modal {display:none; position:fixed; z-index:200; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter: blur(5px);}
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            backdrop-filter: blur(20px);
+            margin:5% auto; padding:35px; width:90%; max-width:700px;
+            border-radius:15px; max-height:80vh; overflow-y:auto;
+            border:1px solid rgba(251, 191, 36, 0.3);
+            box-shadow:0 20px 60px rgba(0,0,0,0.5);
+        }
+        .close {float:right; font-size:32px; cursor:pointer; color:var(--accent); font-weight:300; transition:0.3s;}
+        .close:hover {transform:rotate(90deg);}
+        .modal-content h3 {color:var(--accent); margin-bottom:20px;}
+        
+        @media(max-width:768px){
+            .menu-toggle {display: block;}
+            nav {display: none;}
+            .hero {height:500px;}
+            .hero h2 {font-size:2.2rem;}
+            .hero p {font-size:1.2rem;}
+            .info-items {grid-template-columns:1fr; gap:30px;}
+            .header-content {flex-wrap:nowrap;}
+            .logo h1 {font-size:1.4rem;}
+            .logo p {font-size:0.7rem;}
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay" onclick="closeMobileMenu()"></div>
+    
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <a href="#">Login ></a>
+            <div class="social">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <h1>ANJUMAN</h1>
+                    <p>HIGH SCHOOL & JR COLLEGE</p>
+                </div>
+            </div>
+            <button class="menu-toggle" onclick="openMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="digital-counter" onclick="openLocker()">
+                Digital Locker: <span id="lockerCount">234</span> 🔒
+            </div>
+        </div>
+    </header>
+    
+    <!-- Desktop Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#admission">Apply</a></li>
+            <li><a href="#subjects">Programs</a></li>
+            <li><a href="#result">News & Events</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-menu" onclick="closeMobileMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul>
+            <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+            <li><a href="#about" onclick="closeMobileMenu()">About Us</a></li>
+            <li><a href="#admission" onclick="closeMobileMenu()">Apply</a></li>
+            <li><a href="#subjects" onclick="closeMobileMenu()">Programs</a></li>
+            <li><a href="#result" onclick="closeMobileMenu()">News & Events</a></li>
+            <li><a href="#gallery" onclick="closeMobileMenu()">Gallery</a></li>
+            <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>WHAT ARE YOU <span>WAITING</span> FOR?</h2>
+                <p>Give your future a boost at Anjuman High School & Jr College!</p>
+                <div class="hero-buttons">
+                    <a href="#admission" class="btn-outline">Apply</a>
+                    <a href="#subjects" class="btn-outline">Courses</a>
+                    <a href="#result" class="btn-outline">News & Events</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breaking News Strip -->
+    <div class="breaking-news">
+        <marquee behavior="scroll" direction="left" scrollamount="8" style="font-weight:600; font-size:0.95rem;">
+            📢 URGENT: ADMISSION OPEN FOR 2026-27 | 11th Science ₹2,50,000 | Commerce ₹1,50,000 | 100% Result Guarantee | Call 8010466068 NOW 📢
+        </marquee>
+    </div>
+
+    <!-- Yellow Info Strip -->
+    <div class="info-strip">
+        <div class="info-items">
+            <div class="info-item">
+                <div class="info-icon-circle">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h4>Enquiry</h4>
+            </div>
+            <div class="info-item">
+                <div class="info-icon-circle">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h4>Admission</h4>
+            </div>
+            <div class="info-item">
+                <div class="info-icon-circle">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h4>Location</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card" id="about">
+            <h3>About Anjuman High School & Jr College</h3>
+            <p>Anjuman High School & Jr College, established in 1985 at Mahal Killa Nagpur, is a premier educational institution committed to excellence under World University America management. We provide quality education from 1st to 12th standard with Science and Commerce streams. Our campus features smart classrooms, advanced science labs, computer lab, library with 5000+ books, and sports facilities. With 45+ experienced faculty, we ensure 98% SSC and 95% HSC results. We focus on holistic development through NCC, sports, arts, and personality development. Scholarships available for meritorious students. Join us for a bright future with strong moral values and modern education.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card" id="subjects">
+                <h3>Programs Offered: 1st to 12th</h3>
+                <h4>1st to 10th - SSC Board</h4>
+                <p>English, Hindi, Marathi, Mathematics, Science, Social Science, Computer, PT</p>
+                <h4>11th & 12th Science - ₹2,50,000/year</h4>
+                <p>Physics, Chemistry, Biology, Mathematics, English, IT</p>
+                <h4>11th & 12th Commerce - ₹1,50,000/year</h4>
+                <p>Accountancy, Economics, OC, SP, Engli
